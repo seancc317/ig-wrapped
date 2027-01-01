@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>My year, wrapped</title>
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#00081A;color:#FFF3CE;font-family:system-ui,sans-serif}
+#s{position:relative;height:100dvh;max-width:calc(100dvh*9/16);min-width:min(100vw,320px);margin:auto;overflow:hidden;background:#03132E}
+#p{position:absolute;inset:0;background-size:cover;background-position:center}
+#v{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,8,26,.55),transparent 18%,transparent 46%,rgba(0,8,26,.72) 66%,rgba(0,8,26,.9))}
+#b{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:3px;z-index:3}#b i{flex:1;height:4px;border-radius:4px;background:rgba(255,243,206,.28)}#b i.on{background:#FFB038}
+#t{position:absolute;left:7%;right:7%;bottom:calc(5% + env(safe-area-inset-bottom));max-height:80%;font-size:20px;line-height:1.35;overflow-wrap:anywhere}
+#a{position:absolute;top:calc(24px + env(safe-area-inset-top));left:14px;right:14px;z-index:1;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 6px rgba(0,8,26,.8)}
+#t small{display:block;font-size:.8em;font-weight:700;color:#FFB038}#t h1{font-size:1.7em;line-height:1.12;margin:.15em 0;text-wrap:balance}#t b{display:block;font-size:4.2em;line-height:1;color:#FFB038;font-weight:900}
+#s.np #v{display:none}#s.np #t{bottom:auto;top:50%;transform:translateY(-50%);text-align:center}#s.np #t small{color:#FFF3CE}
+button{position:absolute;top:0;bottom:0;border:0;background:none;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}#l{left:0;width:35%}#r{right:0;width:65%}button:focus-visible{outline:3px solid #FFB038;outline-offset:-6px}
+#t *{text-shadow:0 2px 14px rgba(0,8,26,.55)}
+@media (prefers-reduced-motion:no-preference){#p.a{animation:z 9s ease-out both}#t.a>*{animation:u .55s cubic-bezier(.2,.8,.2,1) both}#t.a>*:nth-child(2){animation-delay:.09s}#t.a>*:nth-child(3){animation-delay:.18s}#t.a>*:nth-child(4){animation-delay:.27s}}
+@keyframes z{from{transform:scale(1.09)}to{transform:none}}@keyframes u{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+</style></head><body><main id="s"><div id="p"></div><div id="v"></div><div id="b"></div><div id="a"></div><div id="t" aria-live="polite"></div><button id="l" aria-label="Back"></button><button id="r" aria-label="Next"></button></main>
+<script>
+const DATA=/*CARDS*/{"account":"@yourname","cards":[
+{"small":"Made-up example","title":"Your year on Instagram","text":"Tap to begin."},
+{"title":"You posted","big":"48","text":"times since January 14."},
+{"title":"You gave more than you got","big":"2.2×","text":"2,140 likes given. 960 received."}
+]}/*END*/;
+const $=q=>document.getElementById(q),C=DATA.cards;const G=['#0B46B8,#03132E','#7A2BBF,#1A0B45','#0A6B5E,#03262B','#B3401F,#3A0D1C','#A3225F,#2A0A3A'];let n=0;
+$('a').textContent=DATA.account||'';C.forEach(()=>$('b').append(document.createElement('i')));
+function fit(){const t=$('t'),H=$('s').clientHeight,pic=!!C[n].picture;let z=Math.min(30,$('s').clientWidth/(C[n].picture?18:15.5));t.style.fontSize=z+'px';while(z>11&&(t.offsetHeight>H*(pic?(z>15?.34:.6):.78)||t.scrollWidth>t.clientWidth+1)){z-=.5;t.style.fontSize=z+'px'}
+const y=Math.round(t.offsetTop/H*100);$('v').style.background=pic?'linear-gradient(180deg,rgba(0,8,26,.55),transparent 18%,transparent '+Math.max(18,y-17)+'%,rgba(0,8,26,.8) '+(y-1)+'%,rgba(0,8,26,.93))':''}
+function show(){const c=C[n],t=$('t');t.replaceChildren();for(const [k,e] of [['small','small'],['title','h1'],['big','b'],['text','p']])if(c[k]!=null&&c[k]!==''){const x=document.createElement(e);x.textContent=c[k];t.append(x)}
+$('p').style.backgroundImage=c.picture?'url("'+(c.picture.startsWith('data:')?c.picture:encodeURI(c.picture))+'")':'radial-gradient(circle at '+(n%2?80:20)+'% 12%,'+G[n%5]+' 85%)';$('s').className=c.picture?'':'np';[...$('b').children].forEach((i,k)=>i.className=k<=n?'on':'');fit();for(const q of ['p','t']){const e=$(q);e.classList.remove('a');void e.offsetWidth;e.classList.add('a')}count(t.querySelector('b'))}
+let run=0;function count(b){const id=++run;if(!b||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const end=b.textContent,m=end.match(/^([^\d]*)(\d[\d,]*)(\.\d+)?(.*)$/);if(!m||m[3])return;const v=+m[2].replace(/,/g,''),k=m[2].includes(','),t0=performance.now();if(v<10)return;
+b.setAttribute('aria-label',end);(function f(t){if(id!==run)return;const x=Math.min(1,(t-t0)/900),y=Math.round(v*(1-(1-x)**3));b.textContent=x<1?m[1]+(k?y.toLocaleString('en-US'):y)+m[4]:end;if(x<1)requestAnimationFrame(f)})(t0)}
+function go(d){n=Math.max(0,Math.min(C.length-1,n+d));show()}
+$('l').onclick=()=>go(-1);$('r').onclick=()=>go(1);addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});addEventListener('resize',fit);C.forEach(c=>{if(c.picture)new Image().src=c.picture});show();
+</script></body></html>
