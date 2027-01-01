@@ -1,0 +1,16 @@
+{
+  "about": "MADE-UP EXAMPLE. Replace everything. Use null for anything you could not see.",
+  "account": "@yourname", "from": "2026-01-01", "counted_on": "2026-12-31", "show_names": false,
+  "posts": 48, "reels": 17, "posts_and_reels": 65, "posts_and_reels_all_time": 131, "followers": 210, "following": 305, "first_post": "2026-01-14",
+  "likes_given_total": 2140, "likes_given_readable": 2098, "likes_given_are_all_time": true,
+  "posts_commented_on": 190,
+  "likes_received": 960, "comments_received": 121, "comments_received_unreadable": 4,
+  "supported_most": [ { "name": "@friend1", "likes": 80, "posts_commented": 22 } ],
+  "showed_up_for_them": [ { "name": "@friend2", "comments": 14, "exact_quote": "This made my day" } ],
+  "top_posts": [ { "title": "First day of the garden", "date": "2026-04-18", "likes": 74, "comments": 12 } ],
+  "most_talked_about": { "title": "First day of the garden", "comments": 12 },
+  "longest_comment": { "characters": 640, "about": "how to keep tomatoes alive" },
+  "months": [ { "month": "2026-04", "posts": 6, "likes": 148 } ],
+  "no_dates": [ "likes_given_total" ],
+  "eras": [ { "name": "The Garden", "from": "2026-04-01", "to": "2026-07-31", "posts": 21, "likes": 502, "what_changed": "started posting every Saturday" } ]
+}
